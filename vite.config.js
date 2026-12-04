@@ -1,10 +1,8 @@
-import { resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-const projectRoot = fileURLToPath(new URL(".", import.meta.url));
-
 export default defineConfig({
+    plugins: [react()],
     server: {
         proxy: {
             "/api": {
@@ -13,15 +11,6 @@ export default defineConfig({
                 headers: {
                     Origin: "http://127.0.0.1:8000"
                 }
-            }
-        }
-    },
-    build: {
-        rollupOptions: {
-            input: {
-                main: resolve(projectRoot, "index.html"),
-                login: resolve(projectRoot, "rama_danierQC", "emprendi_inicio_sesión", "inicio_sesión.html"),
-                register: resolve(projectRoot, "rama_danierQC", "emprendi_registro", "visual.html")
             }
         }
     }
