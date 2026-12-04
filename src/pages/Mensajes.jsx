@@ -1,14 +1,30 @@
-import "./mensajes.css";
+import { Link, NavLink } from 'react-router'
+import './mensajes.css'
 
 export default function Mensajes() {
   return (
     <div className="mensajes-wrapper">
       <header className="topbar">
-        <h1>EmprendiPOP · Mensajes y clientes potenciales</h1>
-        <span className="badge">Panel Emprendedor</span>
+        <h1>
+          <Link className="brand-link" to="/">
+            EmprendiPOP
+          </Link>
+          <span> · Mensajes y clientes potenciales</span>
+        </h1>
+        <nav className="main-navigation" aria-label="Navegación principal">
+          <NavLink to="/" end>
+            Mensajes
+          </NavLink>
+        </nav>
+        <div className="topbar-actions">
+          <span className="badge">Panel Emprendedor</span>
+          <button type="button" className="btn-promotions">
+            Promociones y publicidad
+          </button>
+        </div>
       </header>
 
-      <main className="layout">
+      <section className="layout" aria-label="Bandeja y conversación">
         {/* Bandeja de mensajes */}
         <aside className="inbox">
           <div className="inbox-top">
@@ -97,7 +113,7 @@ export default function Mensajes() {
             </form>
           </div>
         </section>
-      </main>
+      </section>
     </div>
   );
 }

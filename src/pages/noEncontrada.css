@@ -1,0 +1,51 @@
+.not-found-page {
+  min-height: 100vh;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  background-color: var(--bg-page);
+  background-image: var(--glow-bg);
+  color: var(--text-main);
+}
+
+.not-found-card {
+  width: min(100%, 480px);
+  padding: 2.5rem 2rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-card);
+  background-color: var(--bg-card);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.not-found-code {
+  margin-bottom: 0.5rem;
+  color: var(--color-primary);
+  font-size: 3rem;
+  font-weight: 800;
+}
+
+.not-found-card h1 {
+  margin-bottom: 0.6rem;
+  font-size: 1.75rem;
+}
+
+.not-found-card > p:not(.not-found-code) {
+  margin-bottom: 1.5rem;
+  color: var(--text-secondary);
+}
+
+.not-found-link {
+  display: inline-flex;
+  padding: 0.9rem 1.25rem;
+  border-radius: var(--radius-control);
+  background-color: var(--color-primary);
+  color: var(--text-on-primary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--transition-fast);
+}
+
+.not-found-link:hover {
+  background-color: var(--color-primary-hover);
+}
