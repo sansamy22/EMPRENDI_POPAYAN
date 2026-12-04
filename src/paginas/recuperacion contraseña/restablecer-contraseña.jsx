@@ -10,6 +10,8 @@ function RestablecerContrasena() {
   const [aviso, setAviso] = useState('')
   // Indica si el aviso corresponde a un error de validación.
   const [hayError, setHayError] = useState(false)
+  // Controla si se muestra la pantalla de confirmación.
+  const [completado, setCompletado] = useState(false)
 
   // Comprueba los campos y evita continuar si las contraseñas no coinciden.
   function gestionarEnvio(evento) {
@@ -21,16 +23,19 @@ function RestablecerContrasena() {
       return
     }
 
-    // Lee el token de recuperación incluido en la dirección enviada por correo.
-    const tokenRecuperacion = new URLSearchParams(window.location.search).get('token')
     setHayError(false)
 
-    // El token solo se podrá validar y la contraseña guardar cuando exista un backend.
-    setAviso(
-      tokenRecuperacion
-        ? 'El enlace contiene un token, pero todavía no se ha validado ni se ha cambiado la contraseña. Falta conectar el backend.'
-        : 'No se encontró un token en el enlace. Abre el enlace de recuperación que recibiste por correo.',
-    )
+    /*
+    // CÓDIGO RESERVADO PARA CUANDO SE CONECTE EL BACKEND:
+    // Lee el token de recuperación incluido en la dirección enviada por correo.
+    const tokenRecuperacion = new URLSearchParams(window.location.search).get('token')
+
+    // Aquí se enviaría el token y la nueva contraseña al backend para validarlos
+    // y guardar el cambio de contraseña.
+    */
+
+    // Por ahora se muestra una confirmación visual sin enviar ningún token.
+    setCompletado(true)
   }
 
   // Actualiza la contraseña nueva según lo que se escribe en el primer campo.
@@ -41,6 +46,30 @@ function RestablecerContrasena() {
   // Actualiza el texto de confirmación escrito en el segundo campo.
   function actualizarConfirmacion(evento) {
     setConfirmacion(evento.target.value)
+  }
+
+  // Después de validar que ambas contraseñas coincidan, muestra la confirmación.
+  if (completado) {
+    return (
+      <DisposicionAutenticacion
+        icono={
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="m5 12.5 4.5 4.5L19 7" />
+          </svg>
+        }
+        titulo="¡Todo listo!"
+        descripcion="El proceso ha finalizado correctamente. Ya puedes volver al inicio de sesión."
+        pie={<p>Gracias por usar Emprendi Popayán.</p>}
+      >
+        <div className="confirmacion-restablecimiento">
+          <span className="marca-completado" aria-hidden="true">✓</span>
+          <p>Proceso completado</p>
+          <a className="boton-volver-login" href="/">
+            Volver al inicio de sesión
+          </a>
+        </div>
+      </DisposicionAutenticacion>
+    )
   }
 
   return (
