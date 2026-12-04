@@ -1,16 +1,16 @@
-# React + Vite
+# EMPRENDI_POPAYAN
+Proyecto de gestionar base de datos de emprendedores. Proyecto SENA ADSO
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Iniciar la aplicación
 
-Currently, two official plugins are available:
+Instala las dependencias con `npm install` si aún no están instaladas y ejecuta:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```powershell
+npm run dev
+```
 
-## React Compiler
+Abre la dirección que muestra Vite, normalmente `http://localhost:5173/`. El comando inicia también el servidor local de autenticación en `http://127.0.0.1:8000`. Se requiere Python 3 instalado y disponible como `python`; si el ejecutable tiene otro nombre, configura la variable `PYTHON`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Navegación
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+La interfaz React inicia en `/`. React Router muestra las páginas de inicio, perfil, tecnologías, recursos, contacto, configuración, accesibilidad, términos y ayuda/PQR. El acceso y el registro están en `/login` y `/registro`; cualquier otra dirección muestra el mensaje de página no encontrada. El registro, inicio y cierre de sesión usan la API local de Python.
