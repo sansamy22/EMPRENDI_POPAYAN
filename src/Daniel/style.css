@@ -1,0 +1,358 @@
+
+:root {
+  --morado-principal: #950a95;
+  --morado-oscuro: #6f086f;
+  --morado-claro: #f7eaf7;
+  --fondo-general: #faf6fa;
+  --bordes-suaves: #eee2ee;
+  --texto-secundario: #897589;
+  --texto-principal: #352335;
+  --morado-fondo: #ebcdeb;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--fondo-general);
+  color: var(--texto-principal);
+}
+
+.home {
+  width: 100%;
+}
+
+/* NAVEGACIÓN */
+
+.navbar {
+  min-height: 80px;
+  padding: 15px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: white;
+  border-bottom: 1px solid var(--bordes-suaves);
+}
+
+.logo {
+  font-size: 21px;
+  color: var(--texto-principal);
+}
+
+.logo span {
+  color: var(--morado-principal);
+}
+
+.navbar nav {
+  display: flex;
+  gap: 30px;
+}
+
+.navbar nav a {
+  text-decoration: none;
+  color: var(--texto-secundario);
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.navbar nav a:hover {
+  color: var(--morado-principal);
+}
+
+.btn-login {
+  background: var(--morado-principal);
+  border: 1px solid var(--morado-principal);
+  padding: 11px 20px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-login:hover {
+  background: var(--morado-oscuro);
+}
+
+/* PORTADA PRINCIPAL - IMAGEN ORIGINAL */
+
+.hero {
+  min-height: 490px;
+  display: flex;
+  align-items: center;
+  padding: 70px 10%;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(53, 35, 53, 0.78),
+      rgba(53, 35, 53, 0.25)
+    ),
+    url("https://images.unsplash.com/photo-1441986300917-64674bd600d8")
+    center/cover no-repeat;
+  color: white;
+}
+
+.hero-content {
+  max-width: 600px;
+}
+
+.subtitle {
+  color: white;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  color: white;
+  font-size: 45px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.hero-content > p:not(.subtitle) {
+  color: white;
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.btn-primary {
+  display: inline-block;
+  background-color: var(--morado-principal);
+  color: white;
+  text-decoration: none;
+  padding: 14px 23px;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: var(--morado-oscuro);
+}
+
+/* EMPRENDIMIENTOS */
+
+.featured {
+  padding: 75px 9%;
+  background: var(--fondo-general);
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-title > p {
+  color: var(--morado-principal);
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.section-title h2 {
+  color: var(--texto-principal);
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.section-title span {
+  color: var(--texto-secundario);
+  font-size: 15px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--bordes-suaves);
+  box-shadow: 0 8px 25px rgba(53, 35, 53, 0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(149, 10, 149, 0.10);
+}
+
+.card-image {
+  height: 210px;
+  background-size: cover;
+  background-position: center;
+}
+
+/* FOTOGRAFÍAS ORIGINALES */
+
+.image-one {
+  background-image: url("https://images.unsplash.com/photo-1490312278390-ab64016e0aa9");
+}
+
+.image-two {
+  background-image: url("https://images.unsplash.com/photo-1555939594-58d7cb561ad1");
+}
+
+.image-three {
+  background-image: url("https://images.unsplash.com/photo-1455390582262-044cdead277a");
+}
+
+.card-info {
+  padding: 22px;
+}
+
+.card-info h3 {
+  color: var(--texto-principal);
+  margin-bottom: 10px;
+  font-size: 19px;
+}
+
+.card-info p {
+  color: var(--texto-secundario);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* NOSOTROS */
+
+.about {
+  background:
+    linear-gradient(135deg, var(--morado-claro), var(--morado-fondo));
+  margin: 20px 6%;
+  padding: 65px 10%;
+  text-align: center;
+  border: 1px solid var(--bordes-suaves);
+  border-radius: 18px;
+}
+
+.about h2 {
+  color: var(--texto-principal);
+  margin-bottom: 15px;
+  font-size: 27px;
+}
+
+.about p {
+  color: var(--texto-secundario);
+  line-height: 1.6;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+  background-color: white;
+  color: var(--texto-secundario);
+  text-align: center;
+  padding: 25px;
+  font-size: 13px;
+  border-top: 1px solid var(--bordes-suaves);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+
+footer p {
+  color: var(--texto-secundario);
+}
+
+.privacy-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.privacy-link:hover,
+.privacy-link:focus-visible {
+  color: var(--morado-principal);
+  text-decoration: underline;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-links a {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--morado-principal);
+  border: 1px solid var(--bordes-suaves);
+  border-radius: 50%;
+  transition: color 0.3s, background-color 0.3s, border-color 0.3s;
+}
+
+.social-links a:hover,
+.social-links a:focus-visible {
+  color: white;
+  background-color: var(--morado-principal);
+  border-color: var(--morado-principal);
+}
+
+.social-links svg {
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+}
+
+.social-links a[aria-label="Instagram"] svg,
+.social-links a[aria-label="WhatsApp"] svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.social-links .social-icon-dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 768px) {
+  .navbar {
+    height: auto;
+    padding: 20px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .navbar nav {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .hero {
+    padding: 60px 7%;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .about {
+    margin: 15px;
+    padding: 45px 20px;
+  }
+}
